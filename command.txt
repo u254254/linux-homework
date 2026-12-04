@@ -1,0 +1,172 @@
+Last login: Fri Dec  4 23:47:39 on ttys000
+work % git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+/Users/seohy/work/.git/ 안의 빈 깃 저장소를 다시 초기화했습니다
+work % pwd 
+/Users/seohy/work
+work % mkdir project
+work % cd project
+project % touch readme.txt
+project % echo 'Hello Linux!' > readme.txt
+project % cat readme.txt 
+Hello Linux!
+project % git status
+현재 브랜치 master
+
+아직 커밋이 없습니다
+
+추적하지 않는 파일:
+  (커밋할 사항에 포함하려면 "git add <파일>..."을 사용하십시오)
+	./
+
+커밋할 사항을 추가하지 않았지만 추적하지 않는 파일이 있습니다 (추적하려면 "git
+add"를 사용하십시오)
+project % git add .
+project % git commit -m "1"
+[master (최상위-커밋) 4ae7d91] 1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 project/readme.txt
+project % cd ..
+work % mkdir temp
+work % touch temp/a.txt temp/b.txt
+work % cp temp/a.txt a1.txt
+work % cp temp/b.txt b1.txt
+work % rm -r temp
+work % git add .
+work % git commit -m "2"
+[master e35b89d] 2
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 a1.txt
+ create mode 100644 b1.txt
+work % cat << EOF >> data.txt
+heredoc> banana
+heredoc> apple
+heredoc> orange
+heredoc> banana
+heredoc> grape
+heredoc> EOF
+work % cat data.txt
+banana
+apple
+orange
+banana
+grape
+work % sort data.txt | uniq
+apple
+banana
+grape
+orange
+work % sort data.txt | uniq | wc -w
+       4
+work % git add . && git commit -m "3"
+[master e5c91d0] 3
+ 1 file changed, 5 insertions(+)
+ create mode 100644 data.txt
+work % echo 'Linux Links' > original.txt
+work % ln original.txt hardlink.txt
+work % ln -s original.txt symlink.txt
+work % ls -l original.txt hardlink.txt symlink.txt 
+-rw-r--r--  2 seohy  staff  12 12월  4 23:50 hardlink.txt
+-rw-r--r--  2 seohy  staff  12 12월  4 23:50 original.txt
+lrwxr-xr-x  1 seohy  staff  12 12월  4 23:50 symlink.txt -> original.txt
+work % rm hardlink.txt symlink.txt 
+work % ls -l original.txt
+-rw-r--r--  1 seohy  staff  12 12월  4 23:50 original.txt
+work % git add . && git commit -m "4"   
+[master b684716] 4
+ 1 file changed, 1 insertion(+)
+ create mode 100644 original.txt
+work % echo 'Hello Linux!' > script.sh
+work % chmod 500 script.sh
+work % ls -l script.sh
+-r-x------  1 seohy  staff  13 12월  4 23:51 script.sh
+work % git add . && git commit -m "5"
+[master 1831f24] 5
+ 1 file changed, 1 insertion(+)
+ create mode 100755 script.sh
+work % mkdir secret
+work % echo 1234 > secret/password.txt
+work % chmod u=rwx,go= secret/password.txt 
+work % chmod 755 secret
+work % ls -l | grep secret
+drwxr-xr-x  3 seohy  staff  96 12월  4 23:52 secret
+work % ls -l secret
+total 8
+-rwx------  1 seohy  staff  5 12월  4 23:52 password.txt
+work % git add . && git commit -m "6"
+[master 4572bcc] 6
+ 1 file changed, 1 insertion(+)
+ create mode 100755 secret/password.txt
+work % mkdir doc     
+work % echo 'Linux is powerful' > doc/note1.txt
+work % echo 'I love Ubuntu' > doc/note2.txt
+work % mkdir doc/archive
+work % echo 'Linux was created by Linus' > doc/archive/old_note.txt
+work % find doc -name "*.txt"
+doc/note1.txt
+doc/archive/old_note.txt
+doc/note2.txt
+work % cd doc
+doc % grep Linux **/*.txt
+archive/old_note.txt:Linux was created by Linus
+note1.txt:Linux is powerful
+doc % cd ..
+work % git add . && git commit -m "7"
+[master 91accf5] 7
+ 3 files changed, 3 insertions(+)
+ create mode 100644 doc/archive/old_note.txt
+ create mode 100644 doc/note1.txt
+ create mode 100644 doc/note2.txt
+work % cat << EOF > score.txt
+heredoc> Kim 80
+heredoc> Lee 90
+heredoc> Park 70
+heredoc> Choi 100
+heredoc> EOF
+work % awk '{sum += $2} END {print "Average score:", sum / NR}' score.txt 
+Average score: 85
+work % git add . && git commit -m "8"
+[master ce7db8c] 8
+ 1 file changed, 4 insertions(+)
+ create mode 100644 score.txt
+work % cat << EOF > names.txt
+heredoc> kim
+heredoc> lee
+heredoc> park
+heredoc> choi
+heredoc> EOF
+work % gsed -E 's/^(.)/\U\1/' names.txt
+Kim
+Lee
+Park
+Choi
+work % git add . && git commit -m "9"
+[master dfca684] 9
+ 1 file changed, 4 insertions(+)
+ create mode 100644 names.txt
+work % pbpaste > command.txt
+work % git remote add origin https://github.com/u254254/linux-homework.git
+git branch -M master
+git push -u origin master
+오브젝트 나열하는 중: 32, 완료.
+오브젝트 개수 세는 중: 100% (32/32), 완료.
+Delta compression using up to 10 threads
+오브젝트 압축하는 중: 100% (18/18), 완료.
+오브젝트 쓰는 중: 100% (32/32), 4.09 KiB | 4.09 MiB/s, 완료.
+Total 32 (delta 7), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (7/7), done.
+To https://github.com/u254254/linux-homework.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
